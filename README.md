@@ -12,9 +12,12 @@ Une page HTML autonome pour **charger et visualiser des fichiers [GraphML](http:
   - fichiers exportés par **yEd / yFiles** (géométrie, couleurs, formes, libellés, flèches) ;
   - sous-graphes imbriqués (aplatis).
 - 🎯 **Disposition automatique** par forces (*force-directed*) lorsque le fichier ne contient pas de coordonnées ; les coordonnées fournies (yEd) sont respectées telles quelles.
+- 🏷️ **Libellés à l'intérieur des formes** : les nœuds se redimensionnent pour englober leur texte, dont la couleur s'adapte automatiquement au fond (contraste).
+- 🛣️ **Routage des arêtes** : les liens contournent les formes au lieu de passer dessous (option activable/désactivable).
+- 🎨 **Couleurs personnalisables** : une couleur unique pour toutes les flèches/arêtes, et la couleur du fond.
 - 🖱️ **Navigation interactive** : zoom à la molette, déplacement de la vue, déplacement des nœuds.
 - 🔍 **Recherche** d'un nœud par libellé ou identifiant.
-- 🏷️ **Panneau de détails** : attributs des nœuds et des arêtes, métadonnées du graphe.
+- 📋 **Panneau de détails** : attributs des nœuds et des arêtes, métadonnées du graphe.
 - 🌙 Interface sombre, responsive, **100 % hors-ligne**.
 
 ## Utilisation
@@ -49,6 +52,9 @@ python3 -m http.server 8000
 | Ajuster la vue | Bouton **Ajuster** |
 | Recalculer la disposition | Bouton **Réorganiser** |
 | Afficher / masquer les libellés | Case **Étiquettes** |
+| Contourner les formes avec les arêtes | Case **Contourner** |
+| Changer la couleur des flèches | Sélecteur **Flèches** |
+| Changer la couleur du fond | Sélecteur **Fond** |
 | Rechercher un nœud | Champ de recherche (Entrée) |
 
 ## Fichiers d'exemple
@@ -90,7 +96,11 @@ Le dossier [`samples/`](samples/) contient deux fichiers de démonstration :
    telles quelles. Sinon, `layout.js` exécute une simulation de forces animée
    jusqu'à stabilisation.
 4. **Rendu** — `renderer.js` construit le DOM SVG une seule fois puis met à jour
-   les positions à chaque image, et gère le zoom, le déplacement et la sélection.
+   les positions, et gère le zoom, le déplacement et la sélection. Les libellés
+   sont centrés dans les formes (nœuds auto-dimensionnés), et les arêtes sont
+   tracées en courbes de Bézier quadratiques quand elles doivent contourner une
+   forme (le contournement est recalculé aux états stables, pas pendant
+   l'animation, pour rester fluide).
 
 ## Compatibilité
 
@@ -105,6 +115,10 @@ Aucune connexion Internet n'est requise après le téléchargement du dépôt.
   comme des conteneurs).
 - Seules les formes yEd courantes (rectangle, ellipse, losange) sont rendues ;
   les autres retombent sur une ellipse.
+- Le routage des arêtes contourne les **formes des nœuds** (heuristique à une
+  courbe) ; il ne cherche pas à éviter les croisements entre arêtes.
+- La couleur des arêtes choisie dans la barre d'outils s'applique à **toutes**
+  les arêtes et remplace les couleurs éventuellement définies dans le fichier.
 
 ## Licence
 

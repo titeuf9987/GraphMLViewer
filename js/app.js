@@ -44,7 +44,7 @@
     if (graph.hasCoordinates) {
       // Coordonnées fournies (ex. yEd) : on les utilise directement.
       stopAnimation();
-      renderer.update();
+      renderer.update(true); // tracé + contournement des formes
       renderer.fit();
     } else {
       // Pas de coordonnées : disposition par forces animée.
@@ -77,6 +77,7 @@
         animation = requestAnimationFrame(frame);
       } else {
         animation = null;
+        renderer.update(true); // une fois stabilisé : contournement des formes
         renderer.fit();
       }
     }
@@ -210,6 +211,23 @@
   var labelsToggle = document.getElementById('toggle-labels');
   labelsToggle.addEventListener('change', function () {
     renderer.setShowLabels(labelsToggle.checked);
+  });
+
+  var routingToggle = document.getElementById('toggle-routing');
+  routingToggle.addEventListener('change', function () {
+    renderer.setRouting(routingToggle.checked);
+  });
+
+  // Couleur unique pour toutes les arêtes et flèches.
+  var colorEdges = document.getElementById('color-edges');
+  colorEdges.addEventListener('input', function () {
+    renderer.setEdgeColor(colorEdges.value);
+  });
+
+  // Couleur de fond de la zone de dessin.
+  var colorBg = document.getElementById('color-bg');
+  colorBg.addEventListener('input', function () {
+    svg.parentElement.style.backgroundColor = colorBg.value;
   });
 
   searchInput.addEventListener('keydown', function (ev) {

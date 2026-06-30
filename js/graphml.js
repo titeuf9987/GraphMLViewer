@@ -79,8 +79,10 @@
     if (geom) {
       into.x = num(geom.getAttribute('x'));
       into.y = num(geom.getAttribute('y'));
-      into.width = num(geom.getAttribute('width'));
-      into.height = num(geom.getAttribute('height'));
+      var gw = num(geom.getAttribute('width'));
+      var gh = num(geom.getAttribute('height'));
+      if (gw != null) { into.width = gw; into.autoSize = false; } // taille imposée par le fichier
+      if (gh != null) into.height = gh;
     }
     var fill = deepFirst(dataEl, 'Fill');
     if (fill && fill.getAttribute('color') && fill.getAttribute('transparent') !== 'true') {
@@ -194,6 +196,7 @@
           attributes: attrs,
           x: null, y: null,
           width: 40, height: 40,
+          autoSize: true,   // dimensionné d'après le libellé si le fichier ne fournit pas de taille
           fill: null, borderColor: null,
           shape: 'ellipse', textColor: null,
           label: null
