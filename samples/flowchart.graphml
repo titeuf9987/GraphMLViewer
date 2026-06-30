@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Organigramme avec styles yEd : géométrie, couleurs et formes sont lues. -->
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+         xmlns:y="http://www.yworks.com/xml/graphml">
+  <key for="node" id="d0" yfiles.type="nodegraphics"/>
+  <key for="edge" id="d1" yfiles.type="edgegraphics"/>
+  <graph id="Processus" edgedefault="directed">
+    <node id="start">
+      <data key="d0"><y:ShapeNode>
+        <y:Geometry x="0" y="0" width="120" height="50"/>
+        <y:Fill color="#4CAF50"/>
+        <y:NodeLabel>Début</y:NodeLabel>
+        <y:Shape type="ellipse"/>
+      </y:ShapeNode></data>
+    </node>
+    <node id="input">
+      <data key="d0"><y:ShapeNode>
+        <y:Geometry x="0" y="100" width="140" height="50"/>
+        <y:Fill color="#2196F3"/>
+        <y:NodeLabel>Charger le fichier</y:NodeLabel>
+        <y:Shape type="rectangle"/>
+      </y:ShapeNode></data>
+    </node>
+    <node id="check">
+      <data key="d0"><y:ShapeNode>
+        <y:Geometry x="0" y="200" width="150" height="70"/>
+        <y:Fill color="#FF9800"/>
+        <y:NodeLabel>GraphML valide ?</y:NodeLabel>
+        <y:Shape type="diamond"/>
+      </y:ShapeNode></data>
+    </node>
+    <node id="render">
+      <data key="d0"><y:ShapeNode>
+        <y:Geometry x="200" y="200" width="140" height="50"/>
+        <y:Fill color="#2196F3"/>
+        <y:NodeLabel>Afficher le graphe</y:NodeLabel>
+        <y:Shape type="rectangle"/>
+      </y:ShapeNode></data>
+    </node>
+    <node id="error">
+      <data key="d0"><y:ShapeNode>
+        <y:Geometry x="-200" y="200" width="140" height="50"/>
+        <y:Fill color="#F44336"/>
+        <y:NodeLabel>Afficher l'erreur</y:NodeLabel>
+        <y:Shape type="rectangle"/>
+      </y:ShapeNode></data>
+    </node>
+    <node id="end">
+      <data key="d0"><y:ShapeNode>
+        <y:Geometry x="0" y="320" width="120" height="50"/>
+        <y:Fill color="#4CAF50"/>
+        <y:NodeLabel>Fin</y:NodeLabel>
+        <y:Shape type="ellipse"/>
+      </y:ShapeNode></data>
+    </node>
+    <edge source="start" target="input"/>
+    <edge source="input" target="check"/>
+    <edge source="check" target="render">
+      <data key="d1"><y:PolyLineEdge><y:EdgeLabel>oui</y:EdgeLabel></y:PolyLineEdge></data>
+    </edge>
+    <edge source="check" target="error">
+      <data key="d1"><y:PolyLineEdge><y:EdgeLabel>non</y:EdgeLabel></y:PolyLineEdge></data>
+    </edge>
+    <edge source="render" target="end"/>
+    <edge source="error" target="end"/>
+  </graph>
+</graphml>
